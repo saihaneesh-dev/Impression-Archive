@@ -23,33 +23,32 @@ Key Features
 * Video Support Structure – Prepared for photography and video collections.
 * Supabase Integration – Backend connectivity for platform enhancements.
 
-Technology Stack
+⸻
 
-Category	Technologies
-Frontend	React.js, JavaScript
-Development Tool	Vite
-Styling	CSS3
-Backend Services	Supabase
-Deployment	Vercel
-Version Control	Git, GitHub
+## 🛠️ Technology Stack
 
-Project Structure
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript |
+| Development Tool | Vite |
+| Styling | CSS3 |
+| Backend Services | Supabase |
+| Database | Supabase |
+| Deployment | Vercel |
+| Version Control | Git, GitHub |
 
-IMPRESSION-ARCHIVE/
+## 📁 Project Structure
+
+```text
+Impression-Archive/
 │
 ├── public/
 │
 ├── src/
 │   ├── assets/
-│   │   ├── photos/
-│   │   │   ├── clouds.jpeg
-│   │   │   └── hero-sunset.jpeg
-│   │   │
-│   │   └── impression-archive.png
-│   │
+│   │   └── photos/
 │   ├── lib/
 │   │   └── supabase.js
-│   │
 │   ├── App.jsx
 │   ├── admin.css
 │   ├── index.css
@@ -62,45 +61,53 @@ IMPRESSION-ARCHIVE/
 ├── README.md
 └── vercel.json
 
-Getting Started
+⸻
 
-Prerequisites
+## 🚀 Getting Started
 
-* Node.js
-* npm
-* Git
-* Supabase project credentials
+### Prerequisites
+- Node.js
+- npm
+- Git
+- Supabase project credentials
 
-Installation
+### Clone the Repository
 
-1. Clone the Repository
-
+```bash
 git clone https://github.com/Honeyy12345/Impression-Archive.git
+```
 
-2. Navigate into the Project
+### Navigate into the Project
 
+```bash
 cd Impression-Archive
+```
 
-3. Install Dependencies
+### Install Dependencies
 
+```bash
 npm install
+```
 
-4. Configure Environment Variables
+### Environment Variables
 
-Create a .env file in the root directory of the project.
+Create a `.env` file in the root directory of the project.
 
-Add the following variables:
-
+```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
 
 Use your own Supabase project credentials.
 
-5. Start the Development Server
+### Start the Development Server
 
+```bash
 npm run dev
+```
 
 Open the local URL displayed in your terminal to access the application.
+
 
 Project Objective
 
