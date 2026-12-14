@@ -1,0 +1,2062 @@
+/* =========================================================
+   IMPRESSION.ARCHIVE
+   ADMIN UI
+   ========================================================= */
+
+
+/* =========================================================
+   1. ADMIN PAGE
+   ========================================================= */
+
+.admin-dashboard-page {
+  min-height: 100svh;
+  padding: 0;
+  background: #0b0b0b;
+  color: #f5f3ef;
+}
+
+.admin-dashboard {
+  width: min(100%, 1380px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 0 5vw 60px;
+}
+
+
+/* =========================================================
+   2. TOP BAR
+   ========================================================= */
+
+.admin-topbar {
+  width: 100%;
+  min-height: 96px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.10);
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.admin-topbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.admin-topbar-brand span {
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 0.42em;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   3. ADMIN PROFILE
+   ========================================================= */
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 8px 0;
+}
+
+
+/* =========================================================
+   PROFILE AVATAR
+   ========================================================= */
+
+.admin-profile-avatar {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.28);
+
+  border-radius: 50%;
+
+  background: #151515;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  color: #f5f3ef;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   PROFILE INFORMATION
+   ========================================================= */
+
+.admin-profile-info {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 3px;
+}
+
+.admin-profile-info strong {
+  font-size: 12px;
+  font-weight: 500;
+
+  color: #f5f3ef;
+}
+
+.admin-profile-info span {
+  max-width: 240px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 10px;
+
+  color: rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================================
+   4. DASHBOARD HEADING
+   ========================================================= */
+
+.admin-dashboard-heading {
+  padding: 105px 0 65px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.admin-dashboard-heading .eyebrow {
+  margin-bottom: 20px;
+}
+
+.admin-dashboard-heading h1 {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(52px, 6vw, 82px);
+
+  font-weight: 400;
+
+  line-height: 0.98;
+
+  letter-spacing: -0.035em;
+
+  color: #f5f3ef;
+}
+
+.admin-dashboard-subtitle {
+  max-width: 480px;
+
+  margin: 25px 0 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: 18px;
+
+  line-height: 1.55;
+
+  color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* =========================================================
+   5. ACTION CARDS
+   ========================================================= */
+
+.admin-dashboard-actions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+
+  margin-top: 0;
+}
+
+
+/* =========================================================
+   ACTION CARD
+   ========================================================= */
+
+.admin-action-card {
+  position: relative;
+
+  width: 100%;
+  min-height: 300px;
+
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  text-align: left;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.14);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.012)
+    );
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+
+/* =========================================================
+   CARD LIGHT EFFECT
+   ========================================================= */
+
+.admin-action-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.065),
+      transparent 48%
+    );
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.35s ease;
+}
+
+
+/* =========================================================
+   CARD HOVER
+   ========================================================= */
+
+.admin-action-card:hover {
+  transform: translateY(-4px);
+
+  border-color:
+    rgba(255, 255, 255, 0.32);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.018)
+    );
+}
+
+.admin-action-card:hover::before {
+  opacity: 1;
+}
+
+
+/* =========================================================
+   CARD NUMBER
+   ========================================================= */
+
+.admin-action-number {
+  position: relative;
+  z-index: 1;
+
+  font-size: 9px;
+
+  letter-spacing: 0.30em;
+
+  color: rgba(255, 255, 255, 0.42);
+}
+
+
+/* =========================================================
+   CARD CONTENT
+   ========================================================= */
+
+.admin-action-content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+
+  padding-right: 65px;
+}
+
+.admin-action-label {
+  display: block;
+
+  margin-bottom: 12px;
+
+  font-size: 9px;
+
+  letter-spacing: 0.28em;
+
+  color: rgba(255, 255, 255, 0.40);
+}
+
+.admin-action-content h2 {
+  margin: 0 0 12px;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: 31px;
+
+  font-weight: 400;
+
+  line-height: 1.05;
+
+  color: #f5f3ef;
+}
+
+.admin-action-content p {
+  max-width: 270px;
+
+  margin: 0;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.48);
+}
+
+
+/* =========================================================
+   6. CARD ARROW
+   ========================================================= */
+
+.admin-action-arrow {
+  position: absolute;
+
+  right: 26px;
+  bottom: 24px;
+
+  z-index: 2;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.22);
+
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  line-height: 1;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.admin-action-arrow svg {
+  width: 19px;
+  height: 19px;
+
+  flex-shrink: 0;
+
+  stroke-width: 1.5;
+}
+
+.admin-action-card:hover .admin-action-arrow {
+  transform: translate(2px, -2px);
+
+  background: #f2f0eb;
+
+  color: #111;
+
+  border-color: #f2f0eb;
+}
+
+
+/* =========================================================
+   7. DASHBOARD FOOTER
+   ========================================================= */
+
+.admin-dashboard-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 48px;
+
+  padding-top: 25px;
+
+  border-top: 1px solid
+    rgba(255, 255, 255, 0.10);
+}
+
+.admin-dashboard-footer > span {
+  font-size: 9px;
+
+  letter-spacing: 0.25em;
+
+  color: rgba(255, 255, 255, 0.35);
+}
+
+
+/* =========================================================
+   8. SIGN OUT
+   ========================================================= */
+
+.admin-dashboard-footer .admin-logout {
+  margin: 0;
+
+  padding: 0 0 5px;
+
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.32);
+
+  font-size: 11px;
+
+  letter-spacing: 0.12em;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.admin-dashboard-footer .admin-logout:hover {
+  color: #fff;
+
+  border-color: #fff;
+}
+
+
+/* =========================================================
+   9. ADMIN UPLOAD AREA
+   ========================================================= */
+
+.admin-upload-panel {
+  width: 100%;
+  max-width: 1120px;
+
+  margin: 0 auto;
+
+  padding-bottom: 30px;
+}
+
+
+/* =========================================================
+   UPLOAD HEADER
+   ========================================================= */
+
+.admin-upload-header {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding-top: 70px;
+  padding-bottom: 42px;
+}
+
+.admin-upload-header h2 {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(42px, 5vw, 58px);
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  letter-spacing: -0.025em;
+
+  color: #f5f3ef;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.admin-upload-close {
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.17);
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  color: rgba(255, 255, 255, 0.80);
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.admin-upload-close:hover {
+  background: #f2f0eb;
+
+  color: #111;
+
+  border-color: #f2f0eb;
+
+  transform: rotate(90deg);
+}
+
+.admin-upload-close svg {
+  width: 18px;
+  height: 18px;
+
+  stroke-width: 1.5;
+}
+
+
+/* =========================================================
+   10. FILE PICKER
+   ========================================================= */
+
+.admin-file-picker {
+  position: relative;
+
+  width: 100%;
+  min-height: 260px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 35px;
+
+  border: 1px dashed
+    rgba(255, 255, 255, 0.20);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.035),
+      rgba(255, 255, 255, 0.012)
+    );
+
+  color: #f5f3ef;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+/* Subtle inner glow */
+
+.admin-file-picker::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 12px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.035);
+
+  pointer-events: none;
+}
+
+
+/* Hover */
+
+.admin-file-picker:hover {
+  border-color:
+    rgba(255, 255, 255, 0.46);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  transform: translateY(-1px);
+}
+
+
+/* Upload icon */
+
+.admin-file-picker svg {
+  position: relative;
+  z-index: 1;
+
+  width: 26px;
+  height: 26px;
+
+  margin-bottom: 5px;
+
+  opacity: 0.82;
+
+  stroke-width: 1.35;
+}
+
+
+/* Main text */
+
+.admin-file-picker strong {
+  position: relative;
+  z-index: 1;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: 24px;
+
+  font-weight: 400;
+
+  line-height: 1.2;
+
+  color: #f5f3ef;
+}
+
+
+/* Secondary text */
+
+.admin-file-picker span {
+  position: relative;
+  z-index: 1;
+
+  font-size: 10px;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.40);
+}
+
+
+/* =========================================================
+   11. SELECTED FILES
+   ========================================================= */
+
+.admin-selected-files {
+  margin-top: 24px;
+
+  overflow: hidden;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.12);
+
+  background:
+    rgba(255, 255, 255, 0.018);
+}
+
+
+/* Heading */
+
+.admin-selected-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px 18px;
+
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.09);
+
+  font-size: 9px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.48);
+}
+
+
+/* File row */
+
+.admin-file-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+
+  min-height: 58px;
+
+  padding: 12px 18px;
+
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.065);
+
+  transition:
+    background 0.2s ease;
+}
+
+.admin-file-row:hover {
+  background:
+    rgba(255, 255, 255, 0.025);
+}
+
+.admin-file-row:last-child {
+  border-bottom: none;
+}
+
+
+/* File information */
+
+.admin-file-row > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.admin-file-row strong {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.admin-file-row span {
+  font-size: 9px;
+
+  letter-spacing: 0.04em;
+
+  color: rgba(255, 255, 255, 0.38);
+}
+
+
+/* Remove file button */
+
+.admin-file-row button {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.12);
+
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: rgba(255, 255, 255, 0.60);
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.admin-file-row button:hover {
+  background:
+    rgba(255, 255, 255, 0.08);
+
+  border-color:
+    rgba(255, 255, 255, 0.28);
+
+  color: #fff;
+}
+
+.admin-file-row button svg {
+  width: 15px;
+  height: 15px;
+
+  stroke-width: 1.5;
+}
+
+
+/* =========================================================
+   12. UPLOAD FIELDS
+   ========================================================= */
+
+.admin-upload-fields {
+  display: grid;
+
+  grid-template-columns:
+    145px minmax(0, 1fr);
+
+  gap: 15px 22px;
+
+  margin-top: 34px;
+
+  padding: 26px 0 0;
+
+  border-top: 1px solid
+    rgba(255, 255, 255, 0.09);
+
+  align-items: start;
+}
+
+
+/* Labels */
+
+.admin-upload-fields label {
+  padding-top: 13px;
+
+  font-size: 9px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.45);
+}
+
+
+/* Inputs */
+
+.admin-upload-fields input,
+.admin-upload-fields textarea,
+.admin-upload-fields select {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.13);
+
+  border-radius: 5px;
+
+  outline: none;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  color: #fff;
+
+  padding: 13px 14px;
+
+  font: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* Placeholder */
+
+.admin-upload-fields input::placeholder,
+.admin-upload-fields textarea::placeholder {
+  color:
+    rgba(255, 255, 255, 0.27);
+}
+
+
+/* Textarea */
+
+.admin-upload-fields textarea {
+  min-height: 115px;
+
+  resize: vertical;
+
+  line-height: 1.55;
+}
+
+
+/* Select */
+
+.admin-upload-fields select {
+  cursor: pointer;
+}
+
+.admin-upload-fields select option {
+  background: #111;
+
+  color: #fff;
+}
+
+
+/* Focus */
+
+.admin-upload-fields input:focus,
+.admin-upload-fields textarea:focus,
+.admin-upload-fields select:focus {
+  border-color:
+    rgba(255, 255, 255, 0.42);
+
+  background:
+    rgba(255, 255, 255, 0.05);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================================================
+   13. UPLOAD BUTTON
+   ========================================================= */
+
+.admin-upload-button {
+  width: 100%;
+
+  min-height: 54px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  margin-top: 30px;
+
+  padding: 0 22px;
+
+  border: 1px solid #f2f0eb;
+
+  border-radius: 4px;
+
+  background: #f2f0eb;
+
+  color: #111;
+
+  cursor: pointer;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.admin-upload-button:hover {
+  background: transparent;
+
+  color: #f2f0eb;
+
+  border-color:
+    rgba(255, 255, 255, 0.42);
+
+  transform: translateY(-1px);
+}
+
+.admin-upload-button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+.admin-upload-button svg {
+  width: 16px;
+  height: 16px;
+
+  stroke-width: 1.6;
+}
+
+
+/* =========================================================
+   14. MESSAGES
+   ========================================================= */
+
+.admin-upload-message {
+  margin: 18px 0 0;
+
+  padding: 13px 15px;
+
+  border-left: 1px solid
+    rgba(255, 255, 255, 0.35);
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  font-size: 11px;
+
+  line-height: 1.55;
+
+  color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* =========================================================
+   15. MANAGE ARCHIVE
+   ========================================================= */
+
+.admin-dashboard:has(.manage-archive) {
+  width: min(94vw, 1500px);
+
+  max-width: 1500px;
+}
+
+
+/* =========================================================
+   16. MANAGE ARCHIVE — SEARCH
+   ========================================================= */
+
+.manage-archive {
+  width: 100%;
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  padding: 40px 0 80px;
+}
+
+.manage-archive .admin-back {
+  margin-bottom: 45px;
+}
+
+.manage-archive h1 {
+  margin-bottom: 10px;
+}
+
+.manage-subtitle {
+  margin-bottom: 30px;
+
+  opacity: 0.7;
+}
+
+.manage-toolbar {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  width: 100%;
+
+  margin-bottom: 40px;
+}
+
+.manage-search {
+  flex: 1;
+
+  max-width: 500px;
+
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 15px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.18);
+
+  border-radius: 8px;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+}
+
+.manage-search svg {
+  flex-shrink: 0;
+
+  opacity: 0.65;
+}
+
+.manage-search input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: inherit;
+
+  font: inherit;
+}
+
+.manage-search input::placeholder {
+  color:
+    rgba(255, 255, 255, 0.45);
+}
+
+.manage-toolbar > button {
+  height: 48px;
+
+  padding: 0 20px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.18);
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.manage-toolbar > button:hover {
+  background:
+    rgba(255, 255, 255, 0.06);
+
+  border-color:
+    rgba(255, 255, 255, 0.32);
+}
+
+
+/* =========================================================
+   17. MANAGE ARCHIVE GRID
+   ========================================================= */
+
+.manage-list {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 28px;
+}
+
+
+/* =========================================================
+   18. MANAGE CARD
+   ========================================================= */
+
+.manage-card {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.13);
+
+  border-radius: 12px;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================================================
+   19. MANAGE PREVIEW
+   ========================================================= */
+
+.manage-preview {
+  width: 100%;
+
+  height: 230px;
+
+  overflow: hidden;
+
+  background: #111;
+}
+
+.manage-preview img,
+.manage-preview video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   20. MANAGE INFORMATION
+   ========================================================= */
+
+.manage-info {
+  padding: 18px;
+}
+
+.manage-info h2 {
+  margin: 0 0 8px;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: 20px;
+
+  font-weight: 400;
+
+  line-height: 1.25;
+}
+
+.manage-info > p {
+  min-height: 42px;
+
+  margin: 0 0 14px;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  opacity: 0.65;
+}
+
+
+/* =========================================================
+   21. MANAGE META
+   ========================================================= */
+
+.manage-meta {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-bottom: 18px;
+}
+
+.manage-meta span {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 5px 9px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.14);
+
+  border-radius: 999px;
+
+  font-size: 11px;
+
+  letter-spacing: 0.04em;
+
+  opacity: 0.75;
+}
+
+
+/* =========================================================
+   22. MANAGE EDIT FORM
+   ========================================================= */
+
+.manage-info label {
+  display: block;
+
+  margin: 12px 0 6px;
+
+  font-size: 12px;
+
+  opacity: 0.65;
+}
+
+.manage-info input,
+.manage-info textarea,
+.manage-info select {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 10px 11px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.16);
+
+  border-radius: 7px;
+
+  outline: none;
+
+  background:
+    rgba(255, 255, 255, 0.05);
+
+  color: inherit;
+
+  font: inherit;
+}
+
+.manage-info textarea {
+  min-height: 80px;
+
+  resize: vertical;
+}
+
+.manage-info select option {
+  background: #111;
+
+  color: white;
+}
+
+
+/* =========================================================
+   23. MANAGE ACTION BUTTONS
+   ========================================================= */
+
+.manage-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 16px;
+}
+
+.manage-actions button {
+  flex: 1;
+
+  min-height: 38px;
+
+  padding: 8px 12px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.18);
+
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+
+  font: inherit;
+
+  font-size: 13px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.manage-actions button:hover {
+  background:
+    rgba(255, 255, 255, 0.08);
+
+  border-color:
+    rgba(255, 255, 255, 0.30);
+}
+
+.manage-actions .manage-delete {
+  border-color:
+    rgba(255, 90, 90, 0.35);
+}
+
+.manage-actions button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   24. MANAGE EMPTY
+   ========================================================= */
+
+.manage-empty {
+  width: 100%;
+
+  padding: 80px 20px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.12);
+
+  border-radius: 12px;
+
+  opacity: 0.65;
+}
+
+
+/* =========================================================
+   25. TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .manage-list {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================================
+   26. LAPTOP / TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .admin-dashboard-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-action-card {
+    min-height: 250px;
+  }
+
+}
+
+
+/* =========================================================
+   27. MOBILE — 800px
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+  .admin-dashboard {
+    width: 100%;
+
+    padding: 0 6vw 50px;
+  }
+
+
+  /* TOP BAR */
+
+  .admin-topbar {
+    min-height: 82px;
+  }
+
+  .admin-topbar-brand span {
+    font-size: 8px;
+
+    letter-spacing: 0.28em;
+  }
+
+
+  /* PROFILE */
+
+  .admin-profile {
+    gap: 8px;
+  }
+
+  .admin-profile-avatar {
+    width: 34px;
+    height: 34px;
+
+    font-size: 11px;
+  }
+
+  .admin-profile-info strong {
+    font-size: 11px;
+  }
+
+  .admin-profile-info span {
+    max-width: 145px;
+
+    font-size: 8px;
+  }
+
+
+  /* HEADING */
+
+  .admin-dashboard-heading {
+    padding: 75px 0 45px;
+  }
+
+  .admin-dashboard-heading h1 {
+    font-size: 48px;
+  }
+
+  .admin-dashboard-subtitle {
+    font-size: 16px;
+
+    margin-top: 20px;
+  }
+
+
+  /* CARDS */
+
+  .admin-dashboard-actions {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .admin-action-card {
+    min-height: 225px;
+
+    padding: 24px;
+  }
+
+  .admin-action-content h2 {
+    font-size: 28px;
+  }
+
+  .admin-action-arrow {
+    right: 22px;
+    bottom: 21px;
+
+    width: 38px;
+    height: 38px;
+  }
+
+
+  /* FOOTER */
+
+  .admin-dashboard-footer {
+    margin-top: 32px;
+  }
+
+
+  /* =====================================================
+     UPLOAD MOBILE
+     ===================================================== */
+
+  .admin-upload-panel {
+    width: 100%;
+  }
+
+  .admin-upload-header {
+    padding-top: 55px;
+    padding-bottom: 32px;
+  }
+
+  .admin-upload-header h2 {
+    font-size: 40px;
+  }
+
+
+  .admin-upload-close {
+    width: 42px;
+    height: 42px;
+  }
+
+  .admin-file-picker {
+    min-height: 205px;
+
+    padding: 28px 20px;
+  }
+
+  .admin-file-picker::before {
+    inset: 9px;
+  }
+
+  .admin-file-picker strong {
+    font-size: 21px;
+  }
+
+  .admin-file-picker span {
+    font-size: 8px;
+
+    letter-spacing: 0.12em;
+
+    text-align: center;
+  }
+
+  .admin-selected-files {
+    margin-top: 18px;
+  }
+
+  .admin-selected-heading {
+    padding: 13px 14px;
+  }
+
+  .admin-file-row {
+    min-height: 54px;
+
+    padding: 10px 14px;
+  }
+
+  .admin-upload-fields {
+    grid-template-columns: 1fr;
+
+    gap: 8px;
+
+    margin-top: 28px;
+
+    padding-top: 22px;
+  }
+
+  .admin-upload-fields label {
+    padding-top: 0;
+
+    margin-top: 8px;
+  }
+
+  .admin-upload-fields input,
+  .admin-upload-fields textarea,
+  .admin-upload-fields select {
+    font-size: 13px;
+  }
+
+  .admin-upload-button {
+    min-height: 52px;
+
+    margin-top: 24px;
+  }
+
+
+  /* MANAGE */
+
+  .admin-dashboard:has(.manage-archive) {
+    width: 88vw;
+  }
+
+  .manage-list {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+  }
+
+  .manage-preview {
+    height: 210px;
+  }
+
+  .manage-info {
+    padding: 14px;
+  }
+
+  .manage-info h2 {
+    font-size: 17px;
+  }
+
+}
+
+
+/* =========================================================
+   28. SMALL PHONES — 520px
+   ========================================================= */
+
+@media (max-width: 520px) {
+
+  .manage-toolbar {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .manage-search {
+    max-width: none;
+  }
+
+  .manage-list {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-preview {
+    height: 260px;
+  }
+
+
+  /* UPLOAD */
+
+  .admin-upload-header {
+    padding-top: 45px;
+  }
+
+  .admin-upload-header h2 {
+    font-size: 36px;
+  }
+
+  .admin-file-picker {
+    min-height: 190px;
+  }
+
+  .admin-file-picker strong {
+    font-size: 20px;
+  }
+
+}
+
+
+/* =========================================================
+   29. SMALL PHONES — 460px
+   ========================================================= */
+
+@media (max-width: 460px) {
+
+  .admin-dashboard {
+    padding: 0 5vw 40px;
+  }
+
+
+  /* TOP BAR */
+
+  .admin-topbar-brand span {
+    font-size: 7px;
+
+    letter-spacing: 0.22em;
+  }
+
+
+  /* PROFILE */
+
+  .admin-profile-info span {
+    max-width: 115px;
+  }
+
+
+  /* HEADING */
+
+  .admin-dashboard-heading {
+    padding-top: 60px;
+  }
+
+  .admin-dashboard-heading h1 {
+    font-size: 42px;
+  }
+
+  .admin-dashboard-subtitle {
+    font-size: 15px;
+  }
+
+
+  /* CARDS */
+
+  .admin-action-card {
+    min-height: 215px;
+  }
+
+  .admin-action-content h2 {
+    font-size: 25px;
+  }
+
+
+  /* FOOTER */
+
+  .admin-dashboard-footer > span {
+    font-size: 7px;
+  }
+
+
+  /* UPLOAD */
+
+  .admin-upload-header h2 {
+    font-size: 34px;
+  }
+
+  .admin-upload-close {
+    width: 38px;
+    height: 38px;
+  }
+
+  .admin-file-picker {
+    min-height: 180px;
+
+    padding: 24px 15px;
+  }
+
+  .admin-file-picker strong {
+    font-size: 18px;
+  }
+
+  .admin-file-picker span {
+    font-size: 7px;
+
+    max-width: 220px;
+
+    line-height: 1.5;
+  }
+
+  .admin-file-row strong {
+    max-width: 220px;
+
+    font-size: 11px;
+  }
+
+  .admin-upload-button {
+    min-height: 50px;
+
+    font-size: 9px;
+  }
+
+}
+/* =========================================================
+   SELECTED MEDIA PREVIEW
+   ========================================================= */
+
+.admin-file-picker.has-preview {
+  display: block;
+  position: relative;
+
+  min-height: 330px;
+  padding: 14px;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SINGLE PREVIEW
+   ========================================================= */
+
+.admin-file-preview-single {
+  width: 100%;
+  height: 300px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   MULTIPLE PREVIEW GRID
+   ========================================================= */
+
+.admin-file-preview-grid {
+  width: 100%;
+  height: 300px;
+
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 8px;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   PREVIEW ITEM
+   ========================================================= */
+
+.admin-file-preview-item {
+  width: 100%;
+  height: 100%;
+
+  min-height: 100px;
+
+  overflow: hidden;
+
+  background: #111;
+}
+
+
+/* =========================================================
+   PREVIEW IMAGE / VIDEO
+   ========================================================= */
+
+.admin-file-preview-item img,
+.admin-file-preview-item video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   PREVIEW OVERLAY
+   ========================================================= */
+
+.admin-preview-overlay {
+  position: absolute;
+
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 4px;
+
+  padding: 16px;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.82),
+      rgba(0, 0, 0, 0.15)
+    );
+
+  pointer-events: none;
+}
+
+.admin-preview-overlay strong {
+  font-family: "Playfair Display", serif;
+
+  font-size: 18px;
+  font-weight: 400;
+
+  color: #fff;
+}
+
+.admin-preview-overlay span {
+  font-size: 8px;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  color:
+    rgba(255, 255, 255, 0.60);
+}
+
+
+/* =========================================================
+   PREVIEW HOVER
+   ========================================================= */
+
+.admin-file-picker.has-preview
+.admin-file-preview-item img,
+.admin-file-picker.has-preview
+.admin-file-preview-item video {
+  transition:
+    transform 0.45s ease;
+}
+
+.admin-file-picker.has-preview:hover
+.admin-file-preview-item img,
+.admin-file-picker.has-preview:hover
+.admin-file-preview-item video {
+  transform: scale(1.02);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+  .admin-file-picker.has-preview {
+    min-height: 260px;
+    padding: 10px;
+  }
+
+  .admin-file-preview-single {
+    height: 240px;
+  }
+
+  .admin-file-preview-grid {
+    height: 240px;
+  }
+
+  .admin-preview-overlay {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+
+    padding: 13px;
+  }
+
+}
+
+
+@media (max-width: 520px) {
+
+  .admin-file-picker.has-preview {
+    min-height: 230px;
+  }
+
+  .admin-file-preview-single {
+    height: 210px;
+  }
+
+  .admin-file-preview-grid {
+    height: 210px;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 6px;
+  }
+
+  .admin-preview-overlay strong {
+    font-size: 15px;
+  }
+
+}
