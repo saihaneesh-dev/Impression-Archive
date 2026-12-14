@@ -1,20 +1,16 @@
-Impression.Archive 📸
+📸 Impression.Archive
 
 Moments, Preserved.
 
-Impression.Archive is a personal photography portfolio and digital archive built to showcase photographs, visual stories, and memorable moments through a clean, minimal, and elegant interface.
+A personal photography portfolio and digital archive designed to showcase photographs, visual stories, and memorable moments through a clean, minimal, and elegant interface.
 
-The platform brings photography and storytelling together in one place, allowing visitors to explore a curated collection of visual memories.
+Overview
 
-⸻
+Impression.Archive is a photography portfolio platform that brings photography and storytelling together in one place. It allows visitors to explore a curated collection of photographs, discover recent uploads, and experience visual memories through an immersive interface.
 
-🌐 Live Website
+The platform focuses on minimal design, responsive layouts, and an organized photography archive.
 
-Live Demo: YOUR_LIVE_WEBSITE_URL
-
-⸻
-
-✨ Features
+Key Features
 
 * Home Page – Minimal and elegant landing page.
 * Hero Section – Featured photography with an editorial design.
@@ -25,24 +21,19 @@ Live Demo: YOUR_LIVE_WEBSITE_URL
 * About Page – Information about the photographer and project.
 * Responsive Design – Optimized for desktop and mobile devices.
 * Video Support Structure – Prepared for photography and video collections.
-* Supabase Integration – Backend connectivity for future platform enhancements.
+* Supabase Integration – Backend connectivity for platform enhancements.
 
-⸻
+Technology Stack
 
-🛠️ Tech Stack
+Category	Technologies
+Frontend	React.js, JavaScript
+Development Tool	Vite
+Styling	CSS3
+Backend Services	Supabase
+Deployment	Vercel
+Version Control	Git, GitHub
 
-Technology	Purpose
-React.js	Frontend development
-Vite	Development and build tool
-JavaScript	Application logic
-CSS3	Styling and responsive layouts
-Supabase	Backend services
-Vercel	Deployment and hosting
-Git & GitHub	Version control
-
-⸻
-
-📁 Project Structure
+Project Structure
 
 IMPRESSION-ARCHIVE/
 │
@@ -51,8 +42,9 @@ IMPRESSION-ARCHIVE/
 ├── src/
 │   ├── assets/
 │   │   ├── photos/
-│   │   ├── clouds.jpeg
-│   │   ├── hero-sunset.jpeg
+│   │   │   ├── clouds.jpeg
+│   │   │   └── hero-sunset.jpeg
+│   │   │
 │   │   └── impression-archive.png
 │   │
 │   ├── lib/
@@ -70,27 +62,32 @@ IMPRESSION-ARCHIVE/
 ├── README.md
 └── vercel.json
 
-⸻
+Getting Started
 
-⚙️ Run Locally
+Prerequisites
 
-Follow these steps to run the project on your local machine.
+* Node.js
+* npm
+* Git
+* Supabase project credentials
 
-1. Clone the repository
+Installation
+
+1. Clone the Repository
 
 git clone https://github.com/Honeyy12345/Impression-Archive.git
 
-2. Navigate to the project
+2. Navigate into the Project
 
 cd Impression-Archive
 
-3. Install dependencies
+3. Install Dependencies
 
 npm install
 
-4. Configure environment variables
+4. Configure Environment Variables
 
-Create a .env file in the project root.
+Create a .env file in the root directory of the project.
 
 Add the following variables:
 
@@ -99,41 +96,39 @@ VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 
 Use your own Supabase project credentials.
 
-5. Start the development server
+5. Start the Development Server
 
 npm run dev
 
-Open the local URL displayed in your terminal.
+Open the local URL displayed in your terminal to access the application.
 
-⸻
+Project Objective
 
-🔐 Environment Security
+The objective of Impression.Archive is to create a simple and beautiful digital space where photographs are more than just images.
 
-* Environment variables are excluded from Git tracking.
-* Actual credentials should never be committed to GitHub.
-* Only Supabase publishable credentials should be used in the frontend.
-* Database security should be enforced using appropriate Supabase Row Level Security policies.
+The platform aims to preserve moments, capture emotions, and turn everyday experiences into a visual journey through photography and storytelling.
 
-⸻
+Future Improvements
 
-🎯 Project Vision
+* Expand the photography collection.
+* Enhance archive organization and filtering.
+* Improve media upload management.
+* Expand video support.
+* Introduce additional photography categories.
+* Enhance the overall user experience.
 
-Impression.Archive aims to create a simple and beautiful digital space where photographs are more than just images.
+Live Website
 
-It is designed to preserve moments, capture emotions, and turn everyday experiences into a visual journey.
+Live Demo: https://impression-archive-alpha.vercel.app/
 
-Some places. Different feelings. Endless impressions.
-
-⸻
-
-👨‍💻 Developer
+Author
 
 Sai Haneesh
 
-Project: Impression.Archive
+Full-Stack Developer | AI Application Developer
 
-GitHub: Honeyy12345
+GitHub: https://github.com/Honeyy12345
 
 ⸻
 
-© 2026 Impression.Archive. All rights reserved.
+Some places. Different feelings. Endless impressions.
